@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Place at the repo root next to index.html, then submit
+     https://amrmazen183.github.io/AKwebsite/sitemap.xml in Google Search Console.
+     Add a <url> for every real page you create later (e.g. /ar/, /hyrox/, /bodybuilding/). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://amrmazen183.github.io/AKwebsite/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

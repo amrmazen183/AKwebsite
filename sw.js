@@ -1,6 +1,6 @@
 /* AK Coaching service worker — makes the site installable and usable offline.
    Bump VERSION whenever you deploy changes so visitors get the update. */
-const VERSION = 'ak-v1';
+const VERSION = 'ak-v2';
 const SHELL = [
   './',
   './index.html',

@@ -1,0 +1,8 @@
+# Place at the site root.
+# NOTE: on github.io project sites Google only reads robots.txt from
+# https://amrmazen183.github.io/robots.txt (the user root), so this file
+# starts working once the custom domain is connected.
+User-agent: *
+Allow: /
+
+Sitemap: https://amrmazen183.github.io/AKwebsite/sitemap.xml
