@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AK – Ahmed Kamal | Online Bodybuilding & HYROX Coach Egypt</title>
 <meta name="description" content="Online fitness coaching in Egypt and the Middle East with Ahmed Kamal (AK) – Bodybuilding & HYROX coach with 10 years of experience. Personalized training, nutrition guidance and WhatsApp support.">
 <meta name="keywords" content="Online Fitness Coach Egypt, Ahmed Kamal Fitness Coach, Bodybuilding Coach Egypt, HYROX Coach Egypt, Online Personal Training, Online Fitness Coaching Middle East">
@@ -19,6 +19,15 @@
 <!-- EDITABLE: Google Search Console verification -->
 <meta name="google-site-verification" content="YOUR_SEARCH_CONSOLE_CODE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23B6E34A'%3EAK%3C/text%3E%3C/svg%3E">
+<!-- Installable app (PWA): Android + iOS -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AK Coaching">
+<meta name="application-name" content="AK Coaching">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -433,7 +442,7 @@ footer li a:hover{color:var(--lime)}
 .socials svg{width:18px;height:18px}
 
 /* WhatsApp float */
-.wa-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+.wa-float{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));inset-inline-end:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float svg{width:32px;height:32px}
 .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2.4s infinite}
@@ -458,6 +467,20 @@ footer li a:hover{color:var(--lime)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
+/* Install app banner */
+.install{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;max-width:460px;margin:0 auto;background:#fff;color:#111;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .4s var(--ease)}
+.install.show{transform:none}
+.install .ico{width:52px;height:52px;border-radius:12px;flex:none}
+.install .txt{flex:1;min-width:0}
+.install .txt b{display:block;font-size:.98rem}
+.install .txt span{display:block;font-size:.84rem;color:#555;line-height:1.4}
+.install .x{background:none;border:0;font-size:1.5rem;line-height:1;color:#888;cursor:pointer;padding:4px 6px;align-self:flex-start}
+.install .btn{padding:10px 16px;font-size:.78rem}
+.ios-steps{list-style:none;margin-top:6px;font-size:.84rem;color:#333}
+.ios-steps li{display:flex;gap:8px;align-items:center;margin:4px 0}
+.ios-steps svg{width:18px;height:18px;flex:none;color:#0a84ff}
+body.has-install .wa-float{bottom:calc(120px + env(safe-area-inset-bottom))}
+@media(display-mode:standalone){header.site{padding-top:env(safe-area-inset-top)}.mnav{top:calc(76px + env(safe-area-inset-top))}}
 /* Admin */
 .admin-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .admin-tabs button{background:none;border:1px solid #333;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.86rem}
@@ -511,6 +534,12 @@ details.app-d summary{cursor:pointer;color:var(--lime);font-weight:700}
   <div class="lb-in" id="lbIn"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="install" id="installBar" role="dialog" aria-labelledby="installTitle" hidden>
+  <img class="ico" src="icons/icon-192.png" alt="" width="52" height="52">
+  <div class="txt"><b id="installTitle"></b><span id="installSub"></span><ul class="ios-steps" id="iosSteps" hidden></ul></div>
+  <button class="btn btn-lime" id="installBtn" type="button"></button>
+  <button class="x" id="installX" type="button" aria-label="Close">×</button>
+</div>
 
 <script>
 /* =====================================================================
@@ -702,7 +731,10 @@ en:{
   footNav:"Explore", footPlans:"Coaching", footContact:"Contact", rights:"All rights reserved.", adminLink:"Admin",
   bbMonthly:"Bodybuilding — 1 month", bbTrans:"Bodybuilding — 3 months", hxMonthly:"HYROX — 1 month", hxTrans:"HYROX — 3 months",
   pageTitles:{home:"AK – Ahmed Kamal | Online Bodybuilding & HYROX Coach Egypt",about:"About Ahmed Kamal | 10 Years Bodybuilding & HYROX Coach",coaching:"Online Coaching Plans & Prices | Bodybuilding & HYROX Coach Egypt",results:"Client Results & Testimonials | AK Coaching",certs:"Certifications & Achievements | Ahmed Kamal",contact:"Contact Ahmed Kamal | Online Fitness Coach Egypt",start:"Start Coaching | Register with AK",admin:"Admin | AK"},
-  notFound:"Page not found"
+  notFound:"Page not found",
+  installApp:"Install app", installTitle:"Get the AK Coaching app", installSub:"Add AK to your home screen for quick access to your coaching.",
+  installIosSub:"Install on your iPhone in 2 steps:", iosStep1:"Tap the Share button in Safari", iosStep2:"Choose “Add to Home Screen”", installGot:"Got it",
+  installHow:"To install: open your browser menu and choose “Install app” or “Add to Home screen”.", installed:"App installed"
 },
 ar:{
   skip:"انتقل إلى المحتوى", title:"مدرب كمال أجسام و HYROX", startCoaching:"ابدأ التدريب",
@@ -814,7 +846,10 @@ ar:{
   footNav:"استكشف", footPlans:"التدريب", footContact:"تواصل", rights:"جميع الحقوق محفوظة.", adminLink:"الإدارة",
   bbMonthly:"كمال الأجسام — شهر", bbTrans:"كمال الأجسام — 3 أشهر", hxMonthly:"HYROX — شهر", hxTrans:"HYROX — 3 أشهر",
   pageTitles:{home:"AK – أحمد كمال | مدرب كمال أجسام و HYROX أونلاين في مصر",about:"عن أحمد كمال | مدرب بخبرة 10 سنوات",coaching:"باقات وأسعار التدريب الأونلاين | أحمد كمال",results:"نتائج وآراء العملاء | AK",certs:"الشهادات والإنجازات | أحمد كمال",contact:"تواصل مع أحمد كمال | مدرب لياقة أونلاين",start:"ابدأ التدريب | سجّل مع AK",admin:"الإدارة | AK"},
-  notFound:"الصفحة غير موجودة"
+  notFound:"الصفحة غير موجودة",
+  installApp:"ثبّت التطبيق", installTitle:"حمّل تطبيق AK Coaching", installSub:"أضف AK إلى شاشتك الرئيسية للوصول السريع لتدريبك.",
+  installIosSub:"ثبّته على الآيفون في خطوتين:", iosStep1:"اضغط زر المشاركة في Safari", iosStep2:"اختر «إضافة إلى الشاشة الرئيسية»", installGot:"تمام",
+  installHow:"للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", installed:"تم تثبيت التطبيق"
 }};
 
 /* =====================================================================
@@ -884,7 +919,7 @@ function renderChrome(route){
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   const links=ROUTES.map(([k,h])=>`<li><a href="${h}" ${route===k?'aria-current="page"':''}>${T.nav[k]}</a></li>`).join('');
   $('#menu').innerHTML=links;
-  $('#mnav').innerHTML=ROUTES.map(([k,h])=>`<a class="ml" href="${h}" ${route===k?'aria-current="page"':''}>${T.nav[k]}</a>`).join('')+`<a href="#/start" class="btn btn-lime">${T.startCoaching} ${ICONS.arrow}</a>`;
+  $('#mnav').innerHTML=ROUTES.map(([k,h])=>`<a class="ml" href="${h}" ${route===k?'aria-current="page"':''}>${T.nav[k]}</a>`).join('')+`<a href="#/start" class="btn btn-lime">${T.startCoaching} ${ICONS.arrow}</a>`+(canOfferInstall()?`<button type="button" class="btn btn-ghost" data-install>${T.installApp}</button>`:'');
   $('#waFloat').href=waLink(T.waGeneric);
   const soc=[['instagram','ig'],['facebook','fb']].filter(([k])=>S.contact[k]).map(([k,i])=>`<a href="${esc(S.contact[k])}" target="_blank" rel="noopener" aria-label="${T[k]}">${ICONS[i]}</a>`).join('');
   $('#footer').innerHTML=`<div class="wrap"><div class="fgrid">
@@ -898,7 +933,7 @@ function renderChrome(route){
     <div><h4>${T.footContact}</h4><ul>
       <li><a href="${waLink(T.waGeneric)}" target="_blank" rel="noopener">${T.whatsapp}</a></li>
       ${S.contact.email?`<li><a href="mailto:${esc(S.contact.email)}">${esc(S.contact.email)}</a></li>`:''}
-      <li><a href="#/contact">${T.inqH}</a></li></ul></div>
+      <li><a href="#/contact">${T.inqH}</a></li>${canOfferInstall()?`<li><a href="#" data-install>${T.installApp}</a></li>`:''}</ul></div>
   </div>
   <div class="fbot"><span>© ${new Date().getFullYear()} AK – Ahmed Kamal. ${T.rights}</span><a href="#/admin" style="color:#555">${T.adminLink}</a></div></div>`;
 }
@@ -1337,7 +1372,7 @@ function render(){
   const main=$('#main');
   main.innerHTML=route&&P[route]?P[route](q):`<section class="page-hero"><div class="wrap"><h1>404</h1><p class="lead">${T.notFound}</p><a href="#/" class="btn btn-lime mt2">${T.backHome}</a></div></section>`;
   document.title=T.pageTitles[route]||T.pageTitles.home;
-  bindPlans(); bindReg(); bindAdmin(); bindPage(route);
+  bindPlans(); bindReg(); bindAdmin(); bindPage(route); bindInstallLinks();
   observeReveal();
   if(route!==lastRoute){window.scrollTo(0,0);if(lastRoute!==null)main.focus({preventScroll:true});track('PageView',{page:route})}
   lastRoute=route;
@@ -1383,6 +1418,38 @@ function initAnalytics(){
   if(a.metaPixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',a.metaPixel)}
 }
 function track(ev,params={}){try{if(window.gtag)gtag('event',ev==='PageView'?'page_view':ev,params);if(window.fbq)fbq(ev==='PageView'?'track':'trackCustom',ev,params)}catch(e){}}
+
+/* =====================================================================
+   INSTALLABLE APP (PWA) — Android: native prompt · iOS: Share → Add to Home Screen
+   ===================================================================== */
+let deferredPrompt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isMobile=()=>/android|iphone|ipad|ipod/i.test(navigator.userAgent)||isIOS();
+function canOfferInstall(){return !isStandalone()&&(!!deferredPrompt||isIOS()||isMobile())}
+function showInstall(force){
+  if(isStandalone())return;
+  if(!force&&store.get('installDismissed',0)>Date.now())return;
+  const bar=$('#installBar'),ios=isIOS()&&!deferredPrompt;
+  $('#installTitle').textContent=T.installTitle;
+  $('#installSub').textContent=ios?T.installIosSub:(deferredPrompt?T.installSub:T.installHow);
+  const steps=$('#iosSteps');steps.hidden=!ios;
+  if(ios)steps.innerHTML=`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${T.iosStep1}</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>${T.iosStep2}</li>`;
+  $('#installBtn').textContent=deferredPrompt?T.installApp:T.installGot;
+  $('#installBtn').hidden=ios;
+  bar.hidden=false;requestAnimationFrame(()=>bar.classList.add('show'));document.body.classList.add('has-install');
+}
+function hideInstall(snoozeDays){const bar=$('#installBar');bar.classList.remove('show');document.body.classList.remove('has-install');setTimeout(()=>bar.hidden=true,400);if(snoozeDays)store.set('installDismissed',Date.now()+snoozeDays*864e5)}
+$('#installX').onclick=()=>hideInstall(7);
+$('#installBtn').onclick=async()=>{
+  if(!deferredPrompt){hideInstall(7);return}
+  deferredPrompt.prompt();const {outcome}=await deferredPrompt.userChoice;deferredPrompt=null;hideInstall(outcome==='accepted'?365:7);track('InstallPrompt',{outcome});
+};
+function bindInstallLinks(){$$('[data-install]').forEach(a=>a.onclick=e=>{e.preventDefault();closeMenu();showInstall(true)})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;renderChrome(parseHash().route);bindInstallLinks();setTimeout(()=>showInstall(false),6000)});
+addEventListener('appinstalled',()=>{deferredPrompt=null;hideInstall(365);toast(T.installed);track('AppInstalled')});
+if(isIOS()&&!isStandalone())setTimeout(()=>showInstall(false),8000);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 
 addEventListener('hashchange',render);
 initAnalytics();
